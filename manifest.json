@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Ophus — PII Anonymizer for LLMs",
+  "version": "0.1.0",
+  "description": "Anonymizes sensitive data before sending to AI assistants.",
+
+  "permissions": ["storage"],
+
+  "host_permissions": ["https://chatgpt.com/*", "https://claude.ai/*"],
+
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://claude.ai/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ophus"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["src/obfuscator.js"],
+      "matches": ["https://chatgpt.com/*", "https://claude.ai/*"]
+    }
+  ]
+}
